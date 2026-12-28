@@ -84,23 +84,25 @@ O login fica em HTML estatico. O painel `/dashboard` e montado pelo `PortalContr
 
 | Usuario | Senha | Grupo LDAP | Papel RBAC |
 |---|---|---|---|
-| `admin` | `Admin@123` | `Administradores` | Administrador |
-| `gestor` | `Gestor@123` | `Gestores` | Gestor |
-| `aluno` | `Aluno@123` | `Usuarios` | Usuario |
-| `auditor` | `Auditor@123` | `Auditores` | Auditor |
+| `admin` | `<senha-do-admin>` | `Administradores` | Administrador |
+| `gestor` | `<senha-do-gestor>` | `Gestores` | Gestor |
+| `aluno` | `<senha-do-aluno>` | `Usuarios` | Usuario |
+| `auditor` | `<senha-do-auditor>` | `Auditores` | Auditor |
 
-Configuracao LDAP usada em `appsettings.json`:
+As senhas e o host deste README sao exemplos ficticios. Defina os valores reais em `appsettings.Development.json`, que esta no `.gitignore`, e nunca os envie ao repositorio.
+
+Exemplo de configuracao LDAP:
 
 ```json
 "Ldap": {
-  "Host": "3.17.68.102",
+  "Host": "ldap.example.com",
   "Port": 389,
   "UseSsl": false,
   "BaseDn": "dc=projetoiam,dc=local",
   "UsersOu": "ou=users",
   "GroupsOu": "ou=groups",
   "AdminDn": "cn=admin,dc=projetoiam,dc=local",
-  "AdminPassword": "admin123",
+  "AdminPassword": "<senha-do-admin-ldap>",
   "UserSearchFilter": "(uid={0})"
 }
 ```
@@ -193,7 +195,7 @@ Credenciais M2M:
 | Campo | Valor |
 |---|---|
 | `client_id` | `storage-client` |
-| `client_secret` | `M2M@123` |
+| `client_secret` | `<segredo-m2m>` |
 | `scope` | `exports.m2m` |
 
 Comando de teste:
@@ -203,7 +205,7 @@ $token = Invoke-RestMethod `
   -Method Post `
   -Uri "http://localhost:5169/api/oauth/token" `
   -ContentType "application/x-www-form-urlencoded" `
-  -Body "client_id=storage-client&client_secret=M2M@123"
+  -Body "client_id=storage-client&client_secret=<segredo-m2m>"
 
 Invoke-RestMethod `
   -Method Post `
